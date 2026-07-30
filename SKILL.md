@@ -101,6 +101,14 @@ delete**.
   critical, on the assumption it is an example. Sometimes it is not: people
   comment out real values, and fixture credentials get copied from production.
   Nothing is suppressed — read the `SS006` list before you call the repo clean.
+- **A fingerprint is not anonymity for a weak secret.** `fp=` is derived with
+  PBKDF2 and a fixed salt, so it is stable enough to allowlist against but
+  expensive to search. That is a cost, not a wall: a four-digit PIN or a
+  dictionary word is still recoverable offline by someone who has the report.
+  Exact lengths are withheld below 20 characters for the same reason. Treat a
+  findings report as sensitive — it is a map of where the credentials are.
+- **Fingerprints changed in v1.1.0.** An allowlist written against v1.0.0
+  suppresses nothing now; rebuild it from a fresh report.
 - **Documentation is exempt from the assignment tier for the same reason.** A
   README showing `api_key = "sk-…"` is a tutorial. Against a docs-heavy
   repository this rule was the difference between 350 high-severity findings and

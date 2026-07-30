@@ -1,7 +1,7 @@
 {
-  "note": "A reviewed-false-positive allowlist for secret-sweeper. Entries are matched on FINGERPRINT (a one-way sha256 prefix) or on PATH globs — never on the secret value, which never appears here. Add a fingerprint from a finding's metadata once a human has confirmed it is not a live credential. Rotate anything real before allowlisting it.",
+  "note": "A reviewed-false-positive allowlist for secret-sweeper. Entries are matched on FINGERPRINT or on PATH globs — never on the secret value, which never appears here. Add a fingerprint from a finding's metadata once a human has confirmed it is not a live credential. Rotate anything real before allowlisting it. Fingerprints are derived with PBKDF2 and are stable across runs and machines, but they changed in v1.1.0: an allowlist written against v1.0.0 must be rebuilt from a fresh report.",
   "fingerprints": [
-    "ec24008b2a07"
+    "9c5dccef6c30"
   ],
   "paths": [
     "tests/fixtures/**"
