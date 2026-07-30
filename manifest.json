@@ -1,0 +1,33 @@
+{
+  "cloud_writes": false,
+  "description": "Find credentials in a working tree and report them masked, never in the clear.",
+  "distribution": "standalone",
+  "engine": "scripts/secret_sweeper.py",
+  "entrypoint": "SKILL.md",
+  "exit_codes": {
+    "0": "pass",
+    "1": "review",
+    "2": "block",
+    "3": "evidence error"
+  },
+  "input": "A working tree or directory to scan for committed credentials.",
+  "name": "secret-sweeper",
+  "network_required": false,
+  "outputs": [
+    "secret-sweeper.json",
+    "secret-sweeper.md",
+    "secret-sweeper.html"
+  ],
+  "runtime": {
+    "python": ">=3.10",
+    "third_party_packages": []
+  },
+  "schemas": {
+    "output": "references/report-schema.json"
+  },
+  "sends_messages": false,
+  "source_pack": "scout-codeops-kit",
+  "template": "templates/allowlist.example.json",
+  "tests": "tests/test_secret_sweeper.py",
+  "version": "1.0.0"
+}

@@ -1,0 +1,9 @@
+{
+  "note": "A reviewed-false-positive allowlist for secret-sweeper. Entries are matched on FINGERPRINT (a one-way sha256 prefix) or on PATH globs — never on the secret value, which never appears here. Add a fingerprint from a finding's metadata once a human has confirmed it is not a live credential. Rotate anything real before allowlisting it.",
+  "fingerprints": [
+    "ec24008b2a07"
+  ],
+  "paths": [
+    "tests/fixtures/**"
+  ]
+}
